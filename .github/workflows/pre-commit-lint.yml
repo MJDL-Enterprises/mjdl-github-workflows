@@ -19,11 +19,16 @@ on:
         required: false
         type: string
         default: "3.11"
+      runs-on:
+        description: "Runner label (SimpliRec uses self-hosted while hosted minutes are at $0, owner decision 2026-12-01)"
+        required: false
+        type: string
+        default: "ubuntu-latest"
 
 jobs:
   ci:
     name: ci
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runs-on }}
     timeout-minutes: 15
 
     steps:
