@@ -43,6 +43,11 @@ jobs:
           python-version: ${{ inputs.python-version }}
           cache: pip
 
+      # Self-hosted runners share one read-only tool-cache Python, so install into a job-local venv
+      # (owner decision, 2026-12-03). Harmless on hosted runners.
+      - name: Job-local Python environment
+        run: python -m venv "$RUNNER_TEMP/venv" && echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
       - name: Install pre-commit
         run: |
           python -m pip install --upgrade pip
